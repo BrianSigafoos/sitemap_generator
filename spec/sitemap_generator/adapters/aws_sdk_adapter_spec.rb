@@ -15,13 +15,14 @@ RSpec.describe SitemapGenerator::AwsSdkAdapter do
       expect(adapter).to receive(:transfer_manager).and_return(s3_transfer_manager)
       expect(location).to receive(:path_in_public).and_return('path_in_public')
       expect(location).to receive(:path).and_return('path')
-      expect(s3_transfer_manager).to receive(:upload_file).with('path', hash_including(
+      expect(s3_transfer_manager).to receive(:upload_file).with(
+        'path',
         bucket: 'bucket',
         key: 'path_in_public',
         acl: acl,
         cache_control: cache_control,
         content_type: content_type
-      )).and_return(true)
+      ).and_return(true)
       expect_any_instance_of(SitemapGenerator::FileAdapter).to receive(:write).with(location, 'raw_data')
       adapter.write(location, 'raw_data')
     end

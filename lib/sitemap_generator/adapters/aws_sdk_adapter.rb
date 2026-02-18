@@ -44,16 +44,15 @@ module SitemapGenerator
     # Call with a SitemapLocation and string data
     def write(location, raw_data)
       SitemapGenerator::FileAdapter.new.write(location, raw_data)
-      transfer_manager.upload_file(
-        location.path,
-        {
-          bucket: @bucket,
-          key: location.path_in_public,
-          acl: @acl,
-          cache_control: @cache_control,
-          content_type: location[:compress] ? 'application/x-gzip' : 'application/xml'
-        }.compact
-      )
+      upload_options = {
+        bucket: @bucket,
+        key: location.path_in_public,
+        acl: @acl,
+        cache_control: @cache_control,
+        content_type: location[:compress] ? 'application/x-gzip' : 'application/xml'
+      }.compact
+
+      transfer_manager.upload_file(location.path, **upload_options)
     end
 
     private
